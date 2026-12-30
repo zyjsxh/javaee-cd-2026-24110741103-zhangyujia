@@ -22,9 +22,9 @@ INSERT INTO sys_permission (id, code, name) VALUES
 -- ADMIN 拥有全部权限
 INSERT INTO sys_role_permission VALUES
  (1,1),(1,2),(1,3),(1,4),(1,5),(1,6),(1,7),(1,8),(1,9);
--- PLANNER 可看可改业务
+-- PLANNER 可看可改业务（不含 sys:user:manage 用户管理权限，仅 ADMIN 拥有）
 INSERT INTO sys_role_permission VALUES
- (2,1),(2,2),(2,3),(2,4),(2,5),(2,6),(2,7),(2,8),(2,9);
+ (2,1),(2,2),(2,3),(2,4),(2,5),(2,6),(2,7),(2,8);
 -- VIEWER 只读
 INSERT INTO sys_role_permission VALUES
  (3,1),(3,3),(3,5),(3,7);

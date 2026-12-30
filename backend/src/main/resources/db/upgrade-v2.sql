@@ -14,4 +14,5 @@ CREATE TABLE IF NOT EXISTS config_version (
 
 -- 用户管理权限码
 INSERT INTO sys_permission (id, code, name) VALUES (9, 'sys:user:manage', '用户管理');
-INSERT INTO sys_role_permission VALUES (1, 9), (2, 9);
+-- 仅 ADMIN 拥有用户管理权限，PLANNER 只可修改业务配置
+INSERT INTO sys_role_permission VALUES (1, 9);
