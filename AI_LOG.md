@@ -5,6 +5,8 @@
 - 项目：游戏角色数值与成长配置后台（Spring Boot 3.4.5 + Java 21 + MyBatis-Plus 3.5.9 + MySQL 8 + JWT + Aviator 5.4.3；Vue 3 + Vite 6 + Element Plus + ECharts）
 - 技术栈权威依据：`backend/pom.xml`、`frontend/package.json`、`backend/src/main/resources/application.yml`
 - 记录原则：以下均为真实交互的摘要与审查结论，不复制完整对话、不虚构未发生的提问；每条给出仓库内可核对的文件路径作为证据。
+> 阅读提示：本文少数条目在否定语境下提及旧方案名（如 JavaEE8、DBUtil、AuthFilter、JSP、Tomcat 9），均用于说明「已撤销的不实记录」或「评审误判」，**并非本项目采用的技术栈**；实际技术栈以 `backend/pom.xml` 为准。
+
 
 ## 一、使用工具与总体流程
 
