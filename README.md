@@ -2,8 +2,21 @@
 
 一个面向游戏策划的 **角色数值与成长配置后台系统**：用可视化管理界面配置「角色 / 属性 / 成长曲线 / 数值公式」，实时预览每个等级的最终数值，并支持配置版本回滚、导出 JSON 给游戏客户端加载。
 
-> 课程项目 · Java EE 企业级开发实践
-> 技术栈：Spring Boot 3.4 + Java 21 + MySQL 8 + MyBatis-Plus + JWT + Aviator 表达式引擎 + Vue3 + Element Plus + ECharts（前后端分离）
+> 课程项目 · Java EE 课程设计
+> 学生：张雨佳（24110741103）
+> 仓库地址：`https://github.com/zyjsxh/javaee-cd-2026-24110741103-zhangyujia`
+> 技术栈：Spring Boot 3.4.5 + Java 21 + MySQL 8 + MyBatis-Plus 3.5.9 + JWT（jjwt 0.12.6）+ Aviator 5.4.3 + Vue 3 + Element Plus + ECharts（前后端分离，以 `backend/pom.xml`、`frontend/package.json` 为准）
+> AI 使用声明：项目开发中使用 WorkBuddy 辅助生成样板代码与文档，所有输出均经人工审查与仓库文件核对，详见 `AI_LOG.md`。
+
+## 课程设计必备文件索引
+
+| 必备项 | 路径 |
+|---|---|
+| README | `README.md` |
+| 数据库脚本（.sql） | `backend/src/main/resources/db/schema.sql`、`data.sql`、`upgrade-v2.sql`、`upgrade-v3.sql`；根目录副本 `db/schema.sql`、`db/data.sql` |
+| AI_LOG | `AI_LOG.md` |
+| 需求文档 | `需求文档.md` |
+| 架构与数据库文档 | `docs/架构与数据库文档.md`（根目录同名副本 `架构与数据库文档.md`）；详细设计另见 `docs/设计说明.md` |
 
 ---
 
