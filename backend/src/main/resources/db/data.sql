@@ -2,12 +2,13 @@ USE game_config;
 
 -- 初始数据：用户/角色/权限（admin 密码为 admin123 的 BCrypt 密文）
 INSERT INTO sys_user (id, username, password, nickname) VALUES
- (1, 'admin', '$2a$10$4GlogLgUFXWxvW5E.dc1cOrxa6/2.eovgv.yLuyI5afIfeHRXmhDW', '管理员');
+ (1, 'admin',  '$2a$10$4GlogLgUFXWxvW5E.dc1cOrxa6/2.eovgv.yLuyI5afIfeHRXmhDW', '管理员'),
+ (2, 'viewer', '$2a$10$4GlogLgUFXWxvW5E.dc1cOrxa6/2.eovgv.yLuyI5afIfeHRXmhDW', '只读用户');
 INSERT INTO sys_role (id, code, name) VALUES
  (1, 'ADMIN', '管理员'),
  (2, 'PLANNER', '策划'),
  (3, 'VIEWER', '只读');
-INSERT INTO sys_user_role (user_id, role_id) VALUES (1, 1);
+INSERT INTO sys_user_role (user_id, role_id) VALUES (1, 1), (2, 3);
 
 INSERT INTO sys_permission (id, code, name) VALUES
  (1, 'attribute:view',   '属性查看'),
@@ -18,13 +19,14 @@ INSERT INTO sys_permission (id, code, name) VALUES
  (6, 'curve:edit',       '曲线编辑'),
  (7, 'formula:view',     '公式查看'),
  (8, 'formula:edit',     '公式编辑'),
- (9, 'sys:user:manage',  '用户管理');
+ (9, 'sys:user:manage',  '用户管理'),
+ (10, 'curve:delete',    '曲线删除');
 -- ADMIN 拥有全部权限
 INSERT INTO sys_role_permission VALUES
- (1,1),(1,2),(1,3),(1,4),(1,5),(1,6),(1,7),(1,8),(1,9);
+ (1,1),(1,2),(1,3),(1,4),(1,5),(1,6),(1,7),(1,8),(1,9),(1,10);
 -- PLANNER 可看可改业务（不含 sys:user:manage 用户管理权限，仅 ADMIN 拥有）
 INSERT INTO sys_role_permission VALUES
- (2,1),(2,2),(2,3),(2,4),(2,5),(2,6),(2,7),(2,8);
+ (2,1),(2,2),(2,3),(2,4),(2,5),(2,6),(2,7),(2,8),(2,10);
 -- VIEWER 只读
 INSERT INTO sys_role_permission VALUES
  (3,1),(3,3),(3,5),(3,7);

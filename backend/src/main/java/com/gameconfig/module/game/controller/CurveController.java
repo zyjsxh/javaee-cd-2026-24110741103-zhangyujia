@@ -1,8 +1,10 @@
 package com.gameconfig.module.game.controller;
 
 import com.gameconfig.common.Result;
+import com.gameconfig.module.auth.util.PermUtil;
 import com.gameconfig.module.game.entity.GrowthCurve;
 import com.gameconfig.module.game.service.CurveService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -39,7 +41,8 @@ public class CurveController {
     }
 
     @DeleteMapping("/{id}")
-    public Result<Boolean> delete(@PathVariable Long id) {
+    public Result<Boolean> delete(@PathVariable Long id, HttpServletRequest request) {
+        PermUtil.require(request, "curve:delete");
         return Result.ok(curveService.removeById(id));
     }
 
