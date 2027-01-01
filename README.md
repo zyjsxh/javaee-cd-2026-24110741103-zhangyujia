@@ -13,7 +13,7 @@
 | 必备项 | 路径 |
 |---|---|
 | README | `README.md` |
-| 数据库脚本（.sql） | `backend/src/main/resources/db/schema.sql`、`data.sql`、`upgrade-v2.sql`、`upgrade-v3.sql`；根目录副本 `db/schema.sql`、`db/data.sql` |
+| 数据库脚本（.sql） | `backend/src/main/resources/db/schema.sql`、`data.sql`、`upgrade-v2.sql`、`upgrade-v3.sql`、`upgrade-v4.sql`；根目录副本 `db/schema.sql`、`db/data.sql` |
 | AI_LOG | `AI_LOG.md` |
 | 需求文档 | `需求文档.md` |
 | 架构与数据库文档 | `docs/架构与数据库文档.md`（根目录同名副本 `架构与数据库文档.md`）；详细设计另见 `docs/设计说明.md` |
@@ -121,7 +121,7 @@ attribute_def（属性字典）              game_character（游戏角色）
 |---|---|
 | `sys_user` | 用户（BCrypt 密码） |
 | `sys_role` | 角色：ADMIN / PLANNER / VIEWER |
-| `sys_permission` | 权限码：`character:edit`、`sys:user:manage` 等 |
+| `sys_permission` | 权限码：`character:edit`、`curve:delete`、`sys:user:manage` 等 |
 | `sys_user_role` | 用户-角色关联 |
 | `sys_role_permission` | 角色-权限关联 |
 
@@ -138,8 +138,8 @@ attribute_def（属性字典）              game_character（游戏角色）
 | `config_version` | 配置版本快照（JSON + 版本号 + 操作人） |
 
 建表脚本：[`backend/src/main/resources/db/schema.sql`](backend/src/main/resources/db/schema.sql)
-初始化数据：[`db/data.sql`](backend/src/main/resources/db/data.sql)（含 admin 账号、7 个属性、4 条公式、7 条曲线、4 个示例角色）
-增量升级脚本：`db/upgrade-v2.sql`（版本管理 + 用户管理）、`db/upgrade-v3.sql`（职业/性别/武器 + 体力智慧）
+初始化数据：[`db/data.sql`](backend/src/main/resources/db/data.sql)（含 admin / viewer 演示账号、7 个属性、4 条公式、7 条曲线、4 个示例角色）
+增量升级脚本：`backend/src/main/resources/db/upgrade-v2.sql`（版本管理 + 用户管理）、`upgrade-v3.sql`（职业/性别/武器 + 体力智慧）、`upgrade-v4.sql`（`curve:delete` 权限码与只读演示账号）
 
 ---
 
@@ -189,7 +189,7 @@ game-config-admin/
 │       │       └── game/        # 角色、属性、曲线、公式、计算、版本、导出
 │       └── resources/
 │           ├── application.yml
-│           └── db/              # schema.sql / data.sql / upgrade-v2.sql / upgrade-v3.sql
+│           └── db/              # schema.sql / data.sql / upgrade-v2.sql / upgrade-v3.sql / upgrade-v4.sql
 └── frontend/
     ├── package.json
     ├── vite.config.js           # /api 代理到 8080
@@ -226,7 +226,7 @@ npm run dev
 
 浏览器访问 **http://localhost:5173**，默认账号 **admin / admin123**（管理员）。
 
-> 已有旧库升级：依次执行 `db/upgrade-v2.sql`、`db/upgrade-v3.sql` 即可，无需重建。
+> 已有旧库升级：依次执行 `backend/src/main/resources/db/upgrade-v2.sql`、`upgrade-v3.sql`、`upgrade-v4.sql` 即可，无需重建。
 
 **打包部署**
 
